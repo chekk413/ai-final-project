@@ -111,6 +111,19 @@ def 월별_비교(남김, 설정):
         print("  (5월은 1~10일만 있어서 비교에서 뺐습니다)")
 
 
+def CSV로_저장(남김, 경로):
+    """분류별 합계 · 건수 · 최댓값을 CSV 파일로 저장한다(엑셀에서 열림)."""
+    묶음 = 묶기(남김)
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["분류", "합계", "건수", "최댓값"])
+        for 분류 in sorted(묶음, key=lambda k: -묶음[k][0]):
+            합계, 건수, 최대 = 묶음[분류]
+            쓰기.writerow([분류, 합계, 건수, 최대])
+    print()
+    print("결과를 %s 에 저장했습니다" % 경로)
+
+
 def main():
     if len(sys.argv) >= 2:
         이름 = sys.argv[1]          # 명령에 적은 두 번째 단어
@@ -130,6 +143,7 @@ def main():
 
     분석하고_출력하기(남김, 설정)
     월별_비교(남김, 설정)
+    CSV로_저장(남김, "결과.csv")
 
 if __name__ == "__main__":
     main()
